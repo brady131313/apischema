@@ -1,0 +1,9 @@
+[package]
+name = "apischema"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+
+[dependencies]
+apischema-macros = { path = "../apischema-macros" }
+apischema-core = { path = "../apischema-core" }
