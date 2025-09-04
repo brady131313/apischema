@@ -8,6 +8,7 @@ authors.workspace = true
 proc-macro = true
 
 [dependencies]
+inventory.workspace = true
 proc-macro2 = "1"
 quote = "1"
 syn = { version = "2", features = ["full"] }
