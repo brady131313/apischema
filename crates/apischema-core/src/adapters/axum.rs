@@ -4,22 +4,22 @@ use axum::{
 };
 use schemars::JsonSchema;
 
-use crate::{ExtractorKind, HandlerSchemaExtractor};
+use crate::{HandlerParamKind, HandlerSchemaExtractor};
 
 impl<T: JsonSchema> HandlerSchemaExtractor for Query<T> {
     type Inner = T;
 
-    const KIND: ExtractorKind = ExtractorKind::Query;
+    const KIND: HandlerParamKind = HandlerParamKind::Query;
 }
 
 impl<T: JsonSchema> HandlerSchemaExtractor for Path<T> {
     type Inner = T;
 
-    const KIND: ExtractorKind = ExtractorKind::Path;
+    const KIND: HandlerParamKind = HandlerParamKind::Path;
 }
 
 impl<T: JsonSchema> HandlerSchemaExtractor for Json<T> {
     type Inner = T;
 
-    const KIND: ExtractorKind = ExtractorKind::Body;
+    const KIND: HandlerParamKind = HandlerParamKind::Body;
 }

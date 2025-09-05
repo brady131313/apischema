@@ -2,16 +2,23 @@ use schemars::JsonSchema;
 
 pub mod adapters;
 
-pub enum ExtractorKind {
+#[derive(Clone, Copy)]
+pub enum HandlerParamKind {
     Query,
     Path,
     Body,
-    Response,
+}
+
+#[derive(Clone)]
+pub struct HandlerParam {
+    pub name: &'static str,
+    pub kind: HandlerParamKind,
+    pub schema: SchemaGenerator,
 }
 
 pub trait HandlerSchemaExtractor {
     type Inner: JsonSchema;
-    const KIND: ExtractorKind;
+    const KIND: HandlerParamKind;
 }
 
 pub type SchemaGenerator = fn() -> schemars::Schema;
@@ -19,9 +26,7 @@ pub type SchemaGenerator = fn() -> schemars::Schema;
 #[derive(Clone)]
 pub struct EndpointMeta {
     pub name: &'static str,
-    pub query: Option<SchemaGenerator>,
-    pub path: Option<SchemaGenerator>,
-    pub body: Option<SchemaGenerator>,
+    pub params: Vec<HandlerParam>,
     pub response: SchemaGenerator,
 }
 
