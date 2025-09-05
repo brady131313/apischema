@@ -7,10 +7,9 @@ fn extract_param_ident_or_fallback(pat: &syn::Pat, index: usize) -> syn::Ident {
         syn::Pat::Ident(pat_ident) => pat_ident.ident.clone(),
         syn::Pat::TupleStruct(tuple_struct) => {
             // Try to extract identifier from first element
-            if let Some(first_elem) = tuple_struct.elems.first() {
-                if let syn::Pat::Ident(pat_ident) = first_elem {
+            if let Some(first_elem) = tuple_struct.elems.first() 
+                && let syn::Pat::Ident(pat_ident) = first_elem {
                     return pat_ident.ident.clone();
-                }
             }
             // Fallback to param_index
             format_ident!("param_{}", index)
@@ -32,10 +31,10 @@ pub fn apischema(_attr: TokenStream, item: TokenStream) -> TokenStream {
     let mut param_meta = vec![];
 
     for (index, arg) in input_fn.sig.inputs.iter().enumerate() {
-        if let FnArg::Typed(pat_type) = arg {
-            if let Type::Path(TypePath { .. }) = &*pat_type.ty {
+        if let FnArg::Typed(pat_type) = arg
+            && let Type::Path(TypePath { .. }) = &*pat_type.ty {
                 let ty = &pat_type.ty;
-                let pat_ident = extract_param_ident_or_fallback(&*pat_type.pat, index);
+                let pat_ident = extract_param_ident_or_fallback(&pat_type.pat, index);
 
                 let schema_fn_name = format_ident!("__{fn_name}_{pat_ident}_schema");
 
@@ -54,7 +53,7 @@ pub fn apischema(_attr: TokenStream, item: TokenStream) -> TokenStream {
                     }
                 };
                 param_meta.push(param_init);
-            }
+            
         }
     }
 

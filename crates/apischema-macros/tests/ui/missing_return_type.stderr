@@ -1,0 +1,5 @@
+error: Handler must have a return type implementing HandlerSchemaExtractor
+ --> tests/ui/missing_return_type.rs:4:4
+  |
+4 | fn handler_without_return() {
+  |    ^^^^^^^^^^^^^^^^^^^^^^

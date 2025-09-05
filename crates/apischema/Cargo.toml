@@ -13,3 +13,6 @@ schemars.workspace = true
 [features]
 default = []
 axum = ["apischema-core/axum"]
+
+[dev-dependencies]
+axum = "0.8.4"

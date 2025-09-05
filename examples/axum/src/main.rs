@@ -48,10 +48,11 @@ pub struct Body {
     pub field3: CustomEnum,
 }
 
+#[allow(dead_code)]
 #[apischema]
 async fn super_custom_name_handler(
-    path: Path<String>,
-    query: Query<QueryParams>,
+    _path: Path<String>,
+    _query: Query<QueryParams>,
     Json(_): Json<Body>,
 ) -> Json<CustomResponse> {
     todo!()
