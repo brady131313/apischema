@@ -1,0 +1,15 @@
+[package]
+name = "apischema-core"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+
+[dependencies]
+inventory.workspace = true
+schemars.workspace = true
+
+axum = { version = "0.8.4", optional = true }
+
+[features]
+default = []
+axum = ["dep:axum"]

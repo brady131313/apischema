@@ -59,6 +59,7 @@ version = "0.1.0"
 dependencies = [
  "apischema",
  "axum 0.8.4",
+ "schemars",
 ]
 
 [[package]]
