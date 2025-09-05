@@ -26,6 +26,8 @@ dependencies = [
  "axum 0.8.4",
  "inventory",
  "schemars",
+ "serde",
+ "serde_json",
  "trybuild",
 ]
 
@@ -36,6 +38,7 @@ dependencies = [
  "axum 0.8.4",
  "inventory",
  "schemars",
+ "serde",
 ]
 
 [[package]]

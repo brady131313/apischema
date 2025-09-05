@@ -10,10 +10,49 @@ pub use inventory;
 
 #[doc(hidden)]
 pub use schemars;
+use serde::{Deserialize, Serialize};
 
-pub fn collect_endpoints() -> Vec<EndpointMeta> {
-    inventory::iter::<EndpointMeta>
-        .into_iter()
-        .cloned()
-        .collect()
+#[derive(Debug, Serialize, Deserialize)]
+pub struct HandlerParamDump {
+    pub name: &'static str,
+    pub kind: HandlerParamKind,
+    pub schema: schemars::Schema,
+}
+
+#[derive(Debug, Serialize, Deserialize)]
+pub struct EndpointDump {
+    pub name: &'static str,
+    pub params: Vec<HandlerParamDump>,
+    pub response: schemars::Schema,
+}
+
+pub fn collect_endpoints() -> Vec<EndpointDump> {
+    let mut endpoints = Vec::new();
+
+    for e in inventory::iter::<EndpointMeta> {
+        let params = e
+            .params
+            .iter()
+            .map(|p| HandlerParamDump {
+                name: p.name,
+                kind: p.kind,
+                schema: (p.schema)(),
+            })
+            .collect();
+
+        let response = (e.response)();
+
+        endpoints.push(EndpointDump {
+            name: e.name,
+            params,
+            response,
+        });
+    }
+
+    endpoints
+}
+
+pub fn dump_endpoints_to_json() -> serde_json::Value {
+    let endpoints = collect_endpoints();
+    serde_json::to_value(endpoints).unwrap()
 }

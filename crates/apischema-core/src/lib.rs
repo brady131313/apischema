@@ -1,8 +1,9 @@
 use schemars::JsonSchema;
+use serde::{Deserialize, Serialize};
 
 pub mod adapters;
 
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy, Debug, Serialize, Deserialize, PartialEq, Eq)]
 pub enum HandlerParamKind {
     Query,
     Path,

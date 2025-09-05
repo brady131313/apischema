@@ -7,6 +7,7 @@ authors.workspace = true
 [dependencies]
 inventory.workspace = true
 schemars.workspace = true
+serde.workspace = true
 
 axum = { version = "0.8.4", optional = true }
 

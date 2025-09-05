@@ -81,10 +81,6 @@ mod axum_tests {
             simple_handler_meta.params[0].kind,
             HandlerParamKind::Path
         ));
-
-        // Test that schema functions work (don't panic when called)
-        let _schema = (test_handler_meta.response)();
-        let _param_schema = (test_handler_meta.params[0].schema)();
     }
 
     // Configuration tests
@@ -157,10 +153,5 @@ mod axum_tests {
         assert_eq!(custom_path_schema_endpoint.params[0].name, "_param");
         assert_eq!(fully_custom_endpoint.params[0].name, "_path_param");
         assert_eq!(fully_custom_endpoint.params[1].name, "_query_param");
-
-        // Test that custom schemas are generated (basic smoke test)
-        let _schema = (custom_name_endpoint.response)();
-        let _path_schema = (custom_path_schema_endpoint.params[0].schema)();
-        let _query_schema = (fully_custom_endpoint.params[1].schema)();
     }
 }

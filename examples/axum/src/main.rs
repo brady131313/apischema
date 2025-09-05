@@ -6,19 +6,8 @@ use axum::{
 use schemars::JsonSchema;
 
 fn main() {
-    let endpoints = apischema::collect_endpoints();
-
-    for endpoint in endpoints {
-        println!("Endpoint: {}", endpoint.name);
-        for param in endpoint.params {
-            let schema = (param.schema)();
-            println!("  Param: {} ({:?})", param.name, param.kind);
-            println!(
-                "    Schema: {}",
-                serde_json::to_string_pretty(&schema).unwrap()
-            );
-        }
-    }
+    let endpoint_json = apischema::dump_endpoints_to_json();
+    println!("{}", serde_json::to_string_pretty(&endpoint_json).unwrap());
 }
 
 #[derive(JsonSchema)]
