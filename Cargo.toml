@@ -9,3 +9,4 @@ authors = ["Brady Pierce <bradypierce13@gmail.com>"]
 
 [workspace.dependencies]
 inventory = "0.3.21"
+schemars = "1.0.4"

@@ -11,16 +11,16 @@ pub fn apischema(_attr: TokenStream, item: TokenStream) -> TokenStream {
     let mut query_schema = quote! { None };
     let mut path_schema = quote! { None };
     let mut body_schema = quote! { None };
+
+    let response_schema_fn = format_ident!("__{fn_name}_resp_schema");
     let mut response_schema = quote! { panic!("No reponse schema!") };
 
     if let ReturnType::Type(_, ty) = &input_fn.sig.output {
         if let Type::Path(_) = &**ty {
-            let resp_fn_name = format_ident!("__{fn_name}_resp_schema");
             response_schema = quote! {
-                fn #resp_fn_name() -> schemars::Schema {
-                    schemars::schema_for!(<#ty as apischema_core::HandlerSchemaExtractor>::Inner)
+                fn #response_schema_fn() -> ::apischema::schemars::Schema {
+                    ::apischema::schemars::schema_for!(<#ty as ::apischema::HandlerSchemaExtractor>::Inner)
                 }
-                #resp_fn_name
             }
         }
     };
@@ -28,13 +28,15 @@ pub fn apischema(_attr: TokenStream, item: TokenStream) -> TokenStream {
     let expanded = quote! {
         #input_fn
 
-        inventory::submit! {
-            apischema_core::EndpointMeta {
+        #response_schema
+
+        ::apischema::inventory::submit! {
+            ::apischema::EndpointMeta {
                 name: #fn_name_str,
                 query: #query_schema,
                 path: #path_schema,
                 body: #body_schema,
-                response: #response_schema,
+                response: #response_schema_fn,
             }
         }
     };

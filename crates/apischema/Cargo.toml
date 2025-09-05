@@ -6,4 +6,10 @@ authors.workspace = true
 
 [dependencies]
 apischema-macros = { path = "../apischema-macros" }
-apischema-core = { path = "../apischema-core" }
+apischema-core = { path = "../apischema-core", default-features = false }
+inventory.workspace = true
+schemars.workspace = true
+
+[features]
+default = []
+axum = ["apischema-core/axum"]

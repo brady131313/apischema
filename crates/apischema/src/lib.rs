@@ -1,14 +1,19 @@
-pub fn add(left: u64, right: u64) -> u64 {
-    left + right
-}
+// Re-export the macro from apischema-macros
+pub use apischema_macros::apischema;
 
-#[cfg(test)]
-mod tests {
-    use super::*;
+// Re-export core functionality
+pub use apischema_core::*;
 
-    #[test]
-    fn it_works() {
-        let result = add(2, 2);
-        assert_eq!(result, 4);
-    }
+// Re-export inventory for macro usage
+#[doc(hidden)]
+pub use inventory;
+
+#[doc(hidden)]
+pub use schemars;
+
+pub fn collect_endpoints() -> Vec<EndpointMeta> {
+    inventory::iter::<EndpointMeta>
+        .into_iter()
+        .cloned()
+        .collect()
 }
