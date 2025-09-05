@@ -21,6 +21,10 @@ pub trait HandlerSchemaExtractor {
     const KIND: HandlerParamKind;
 }
 
+pub trait HandlerResponseSchemaExtractor {
+    type Inner: JsonSchema;
+}
+
 pub type SchemaGenerator = fn() -> schemars::Schema;
 
 #[derive(Clone)]

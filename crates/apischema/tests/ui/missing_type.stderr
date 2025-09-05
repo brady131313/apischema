@@ -1,0 +1,5 @@
+error[E0412]: cannot find type `NonExistentType` in this scope
+ --> tests/ui/missing_type.rs:4:31
+  |
+4 | #[apischema(response_schema = NonExistentType)]
+  |                               ^^^^^^^^^^^^^^^ not found in this scope

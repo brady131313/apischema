@@ -1,0 +1,13 @@
+error: unknown apischema configuration option
+ --> tests/ui/invalid_config.rs:4:13
+  |
+4 | #[apischema(invalid_option = "test")]
+  |             ^^^^^^^^^^^^^^
+
+error: expected `=`
+  --> tests/ui/invalid_config.rs:10:1
+   |
+10 | #[apischema(name)]
+   | ^^^^^^^^^^^^^^^^^^
+   |
+   = note: this error originates in the attribute macro `apischema` (in Nightly builds, run with -Z macro-backtrace for more info)

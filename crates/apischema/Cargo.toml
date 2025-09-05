@@ -16,3 +16,4 @@ axum = ["apischema-core/axum"]
 
 [dev-dependencies]
 axum = "0.8.4"
+trybuild = "1.0"

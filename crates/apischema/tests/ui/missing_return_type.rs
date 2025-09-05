@@ -1,4 +1,4 @@
-use apischema_macros::apischema;
+use apischema::apischema;
 
 #[apischema]
 fn handler_without_return() {
