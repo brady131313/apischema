@@ -60,6 +60,7 @@ dependencies = [
  "apischema",
  "axum 0.8.4",
  "schemars",
+ "serde_json",
 ]
 
 [[package]]

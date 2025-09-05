@@ -9,7 +9,15 @@ fn main() {
     let endpoints = apischema::collect_endpoints();
 
     for endpoint in endpoints {
-        println!("Endpoint: {}\n{:?}", endpoint.name, (endpoint.response)());
+        println!("Endpoint: {}", endpoint.name);
+        for param in endpoint.params {
+            let schema = (param.schema)();
+            println!("  Param: {} ({:?})", param.name, param.kind);
+            println!(
+                "    Schema: {}",
+                serde_json::to_string_pretty(&schema).unwrap()
+            );
+        }
     }
 }
 
@@ -43,7 +51,7 @@ pub struct Body {
 #[apischema]
 async fn super_custom_name_handler(
     path: Path<String>,
-    Query(_query): Query<QueryParams>,
+    query: Query<QueryParams>,
     Json(_body): Json<Body>,
 ) -> Json<CustomResponse> {
     todo!()

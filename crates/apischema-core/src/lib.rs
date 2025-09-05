@@ -2,7 +2,7 @@ use schemars::JsonSchema;
 
 pub mod adapters;
 
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, Debug)]
 pub enum HandlerParamKind {
     Query,
     Path,
@@ -26,7 +26,7 @@ pub type SchemaGenerator = fn() -> schemars::Schema;
 #[derive(Clone)]
 pub struct EndpointMeta {
     pub name: &'static str,
-    pub params: Vec<HandlerParam>,
+    pub params: &'static [HandlerParam],
     pub response: SchemaGenerator,
 }
 

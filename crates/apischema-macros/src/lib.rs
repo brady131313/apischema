@@ -81,7 +81,7 @@ pub fn apischema(_attr: TokenStream, item: TokenStream) -> TokenStream {
         ::apischema::inventory::submit! {
             ::apischema::EndpointMeta {
                 name: #fn_name_str,
-                params: vec![#(#param_meta),*],
+                params: &[#(#param_meta),*],
                 response: #response_schema_fn,
             }
         }
