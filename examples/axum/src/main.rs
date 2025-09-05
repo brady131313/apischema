@@ -52,7 +52,7 @@ pub struct Body {
 async fn super_custom_name_handler(
     path: Path<String>,
     query: Query<QueryParams>,
-    Json(_body): Json<Body>,
+    Json(_): Json<Body>,
 ) -> Json<CustomResponse> {
     todo!()
 }

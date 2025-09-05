@@ -2,6 +2,26 @@ use proc_macro::TokenStream;
 use quote::{format_ident, quote};
 use syn::{FnArg, ItemFn, ReturnType, Type, TypePath, parse_macro_input};
 
+fn extract_param_ident_or_fallback(pat: &syn::Pat, index: usize) -> syn::Ident {
+    match pat {
+        syn::Pat::Ident(pat_ident) => pat_ident.ident.clone(),
+        syn::Pat::TupleStruct(tuple_struct) => {
+            // Try to extract identifier from first element
+            if let Some(first_elem) = tuple_struct.elems.first() {
+                if let syn::Pat::Ident(pat_ident) = first_elem {
+                    return pat_ident.ident.clone();
+                }
+            }
+            // Fallback to param_index
+            format_ident!("param_{}", index)
+        }
+        _ => {
+            // Fallback for other pattern types
+            format_ident!("param_{}", index)
+        }
+    }
+}
+
 #[proc_macro_attribute]
 pub fn apischema(_attr: TokenStream, item: TokenStream) -> TokenStream {
     let input_fn = parse_macro_input!(item as ItemFn);
@@ -11,19 +31,11 @@ pub fn apischema(_attr: TokenStream, item: TokenStream) -> TokenStream {
     let mut param_schema_fns = vec![];
     let mut param_meta = vec![];
 
-    for arg in &input_fn.sig.inputs {
+    for (index, arg) in input_fn.sig.inputs.iter().enumerate() {
         if let FnArg::Typed(pat_type) = arg {
             if let Type::Path(TypePath { .. }) = &*pat_type.ty {
                 let ty = &pat_type.ty;
-
-                let pat_ident = match &*pat_type.pat {
-                    syn::Pat::Ident(pat_ident) => &pat_ident.ident,
-                    // syn::Pat::TupleStruct(tuple_struct) => match tuple_struct.elems.first() {
-                    //     Some(elem) => elem.,
-                    //     _ => continue,
-                    // },
-                    _ => continue,
-                };
+                let pat_ident = extract_param_ident_or_fallback(&*pat_type.pat, index);
 
                 let schema_fn_name = format_ident!("__{fn_name}_{pat_ident}_schema");
 
